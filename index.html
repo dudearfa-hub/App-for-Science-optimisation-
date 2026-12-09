@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCIENCE QUEST PLUS</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#091321;--panel:#122238;--panel2:#192d45;--mint:#6ce5c0;--blue:#72b7ff;--text:#f2f7ff;--muted:#a8b9cd;--line:#ffffff18}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 0%,#1b4160 0%,transparent 42%),radial-gradient(ellipse at 100% 70%,#123d45 0%,transparent 38%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(100% - 32px,1050px);margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-family:'Space Grotesk';font-weight:700;letter-spacing:.5px}
+.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--mint),var(--blue));display:grid;place-items:center;color:#09202b;font-size:21px}
+.brand span{color:var(--mint)}
+.pill{border:1px solid #6ce5c044;color:var(--mint);border-radius:30px;padding:7px 12px;font-size:12px;font-weight:700}
+main{padding:34px 0 60px}
+.screen{display:none}.screen.active{display:block}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;padding:48px 0 34px}
+.eyebrow{color:var(--mint);font-size:12px;letter-spacing:2px;font-weight:800}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.04;margin:15px 0}
+h1 span{color:var(--mint)}
+.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:560px}
+.hero-art{min-height:280px;border:1px solid var(--line);border-radius:30px;background:linear-gradient(145deg,#193954,#102438);display:grid;place-items:center;position:relative;overflow:hidden}
+.orbit{width:205px;height:205px;border:1px solid #6ce5c055;border-radius:50%;display:grid;place-items:center;position:relative}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #72b7ff55;border-radius:50%;inset:22px}
+.orbit:after{inset:48px}
+.atom{font-size:85px;filter:drop-shadow(0 0 20px #6ce5c055)}
+.float{position:absolute;background:#213e58;border:1px solid var(--line);border-radius:14px;padding:10px 13px;font-size:13px;font-weight:700}
+.f1{top:30px;left:20px}.f2{bottom:32px;right:20px}.f3{top:35px;right:20px}
+.btn{border:0;border-radius:13px;padding:14px 20px;font-weight:800;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn-primary{background:var(--mint);color:#09251f}
+.btn-secondary{background:#29435e;color:white;border:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:24px 0 16px}
+.section-head h2{margin:0;font-size:25px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.level-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.level-card{background:linear-gradient(145deg,#1a3049,#122238);border:1px solid var(--line);border-radius:20px;padding:22px;text-align:left;color:white;min-height:185px;transition:.2s}
+.level-card:hover{border-color:var(--mint);transform:translateY(-3px)}
+.level-icon{font-size:30px}.level-card h3{margin:13px 0 6px;font-size:20px}.level-card p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
+.level-card .count{display:inline-block;margin-top:15px;color:var(--mint);font-size:12px;font-weight:800}
+.quick{margin-top:16px;border:1px solid #72b7ff55;background:#142b43;border-radius:18px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.quick p{color:var(--muted);margin:5px 0 0;font-size:13px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px}
+.feature{padding:15px;border:1px solid var(--line);border-radius:15px;background:#ffffff08}
+.feature b{display:block;font-size:13px;margin:7px 0 3px}.feature small{color:var(--muted);font-size:11px}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.quiz-label{color:var(--mint);font-size:12px;font-weight:800;letter-spacing:1px}
+.progress-text{color:var(--muted);font-size:13px}
+.progress{height:7px;background:#ffffff15;border-radius:10px;margin:14px 0 25px;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,var(--mint),var(--blue));border-radius:10px;transition:width .3s}
+.question-card{background:linear-gradient(145deg,#182d46,#112238);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,34px)}
+.topic{display:inline-flex;gap:7px;align-items:center;background:#6ce5c018;color:var(--mint);border:1px solid #6ce5c033;border-radius:30px;padding:7px 11px;font-size:12px;font-weight:700}
+.q-illustration{font-size:53px;text-align:center;padding:20px 0 8px}
+.question{font-size:clamp(19px,3vw,25px);font-weight:800;line-height:1.5;margin:10px 0 23px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.option{background:#203851;color:#eaf2fc;border:1px solid #ffffff18;border-radius:13px;padding:15px;text-align:left;line-height:1.45;font-size:14px;min-height:58px}
+.option:hover:not(:disabled){border-color:var(--mint);background:#29445d}
+.option.correct{border-color:#54d6a3;background:#145642}
+.option.wrong{border-color:#ff8190;background:#653543}
+.option:disabled{cursor:default}
+.feedback{display:none;margin-top:18px;padding:16px;border-radius:14px;background:#6ce5c012;border:1px solid #6ce5c044;line-height:1.6}
+.feedback.show{display:block}.feedback strong{color:var(--mint)}
+.quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+.hint{color:var(--muted);font-size:12px}
+.result-card{background:linear-gradient(145deg,#193651,#112238);border:1px solid var(--line);border-radius:24px;padding:30px;text-align:center}
+.trophy{font-size:65px}.score-number{font:700 64px 'Space Grotesk';color:var(--mint);margin:8px}
+.result-sub{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px 0}
+.stat{background:#ffffff0a;border:1px solid var(--line);border-radius:14px;padding:15px}
+.stat b{display:block;font:700 25px 'Space Grotesk';color:var(--blue)}.stat small{color:var(--muted)}
+.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.review{margin-top:25px;text-align:left}
+.review-item{padding:14px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.review-item b{display:block;margin-bottom:5px}
+.good{color:var(--mint)}.bad{color:#ff9eaa}
+footer{text-align:center;color:#71869d;font-size:12px;padding:15px 0 30px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:30px}.hero-art{min-height:220px}.level-grid{grid-template-columns:1fr}.level-card{min-height:0}.features{grid-template-columns:1fr 1fr}.options{grid-template-columns:1fr}.quick{align-items:flex-start;flex-direction:column}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">✦</div> SCIENCE <span>QUEST</span> PLUS</div>
+ <div class="pill">IPA KELAS VIII</div>
+</header>
+<main>
+<section id="home" class="screen active">
+ <div class="hero">
+  <div>
+   <div class="eyebrow">LEARN · PLAY · DISCOVER</div>
+   <h1>Jelajahi dunia<br><span>sains!</span></h1>
+   <p>Uji pemahaman IPA melalui tantangan seru, ilustrasi, soal cerita, dan pembahasan yang membantu kamu memahami konsepnya.</p>
+   <button class="btn btn-primary" onclick="document.getElementById('levels').scrollIntoView({behavior:'smooth'})">Mulai petualangan →</button>
+  </div>
+  <div class="hero-art">
+   <div class="float f1">🧬 BIOLOGI</div><div class="float f2">⚡ FISIKA</div><div class="float f3">🔭 EXPLORE</div>
+   <div class="orbit"><div class="atom">🔬</div></div>
+  </div>
+ </div>
+ <div id="levels" class="section-head"><div><h2>Pilih tantanganmu</h2><p>Tentukan tingkat kesulitan yang ingin kamu coba.</p></div></div>
+ <div class="level-grid">
+  <button class="level-card" onclick="start('Mudah')"><div class="level-icon">🌱</div><h3>Level Mudah</h3><p>Kenali konsep dasar Biologi dan Fisika dengan pertanyaan yang ringan.</p><span class="count">12 PERTANYAAN →</span></button>
+  <button class="level-card" onclick="start('Menengah')"><div class="level-icon">⚡</div><h3>Level Menengah</h3><p>Asah logika, pemahaman konsep, dan kemampuan menerapkan rumus.</p><span class="count">12 PERTANYAAN →</span></button>
+  <button class="level-card" onclick="start('Sulit')"><div class="level-icon">🚀</div><h3>Level Sulit</h3><p>Hadapi soal analisis, situasi sehari-hari, dan tantangan perhitungan.</p><span class="count">12 PERTANYAAN →</span></button>
+ </div>
+ <div class="quick"><div><b>⚡ QUICK MODE</b><p>Belum punya banyak waktu? Mainkan 5 soal acak dari semua level.</p></div><button class="btn btn-secondary" onclick="start('Quick')">Mulai 5 soal →</button></div>
+ <div class="features">
+  <div class="feature">🧠<b>Belajar konsep</b><small>Pahami alasan jawaban.</small></div>
+  <div class="feature">🎯<b>Tanpa timer</b><small>Kerjakan dengan santai.</small></div>
+  <div class="feature">📊<b>Hasil lengkap</b><small>Lihat nilai dan evaluasi.</small></div>
+  <div class="feature">🔬<b>IPA campuran</b><small>Biologi dan Fisika.</small></div>
+ </div>
+</section>
+
+<section id="quiz" class="screen">
+ <div class="quiz-top"><div><div class="quiz-label" id="levelName">LEVEL MUDAH</div><div class="progress-text" id="progressText">Pertanyaan 1 dari 12</div></div><button class="btn btn-secondary" onclick="confirmExit()">✕ Keluar</button></div>
+ <div class="progress"><div id="progressBar"></div></div>
+ <div class="question-card">
+  <div class="topic" id="topic">🌿 BIOLOGI</div>
+  <div class="q-illustration" id="illustration">🔬</div>
+  <div class="question" id="question"></div>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="quiz-actions"><span class="hint" id="hint">Pilih satu jawaban yang paling tepat.</span><button class="btn btn-primary" id="next" onclick="nextQuestion()" disabled>Lanjut →</button></div>
+ </div>
+</section>
+
+<section id="result" class="screen">
+ <div class="result-card">
+  <div class="trophy" id="trophy">🏆</div><div class="eyebrow">CHALLENGE COMPLETED</div>
+  <h2 id="resultTitle">Hebat!</h2>
+  <div class="score-number" id="scoreNumber">0</div>
+  <div class="result-sub">Nilai akhir kamu</div>
+  <div class="stats">
+   <div class="stat"><b id="correctCount">0</b><small>Benar</small></div>
+   <div class="stat"><b id="wrongCount">0</b><small>Belum tepat</small></div>
+   <div class="stat"><b id="percentage">0%</b><small>Akurasi</small></div>
+  </div>
+  <p id="resultMessage"></p>
+  <div class="result-actions"><button class="btn btn-primary" onclick="retry()">Main lagi ↻</button><button class="btn btn-secondary" onclick="goHome()">Kembali ke beranda</button></div>
+ </div>
+ <div class="review"><h2>📖 Pembahasan jawaban</h2><div id="reviewList"></div></div>
+</section>
+</main>
+<footer>SCIENCE QUEST PLUS · Media pembelajaran IPA kelas VIII</footer>
+</div>
+<script>
+const bank={
+Mudah:[
+['Biologi','🌿','Organ tumbuhan yang paling banyak melakukan fotosintesis adalah ...',['Akar','Daun','Bunga','Buah'],1,'Daun memiliki banyak kloroplas yang mengandung klorofil untuk menangkap energi cahaya.'],
+['Biologi','🫁','Tempat pertukaran oksigen dan karbon dioksida di paru-paru adalah ...',['Trakea','Alveolus','Bronkus','Laring'],1,'Alveolus merupakan gelembung kecil di paru-paru yang menjadi tempat pertukaran gas.'],
+['Fisika','☀️','Sumber energi utama bagi kehidupan di Bumi adalah ...',['Bulan','Matahari','Angin','Batu'],1,'Matahari menyediakan energi cahaya dan panas yang mendukung berbagai proses kehidupan.'],
+['Fisika','🧲','Benda berikut yang dapat ditarik magnet adalah ...',['Kayu','Plastik','Besi','Kertas'],2,'Besi merupakan bahan feromagnetik yang dapat ditarik kuat oleh magnet.'],
+['Fisika','💧','Perubahan wujud dari cair menjadi gas disebut ...',['Membeku','Menguap','Mengembun','Mencair'],1,'Menguap adalah perubahan zat cair menjadi gas, misalnya air yang menguap saat dipanaskan.'],
+['Biologi','🦴','Salah satu fungsi utama rangka manusia adalah ...',['Mencerna makanan','Melindungi organ tubuh','Memompa darah','Menghasilkan oksigen'],1,'Rangka menopang tubuh, memberi bentuk, membantu gerak, dan melindungi organ penting.'],
+['Biologi','🍎','Zat makanan yang menjadi sumber energi utama bagi tubuh adalah ...',['Karbohidrat','Vitamin','Mineral','Air'],0,'Karbohidrat merupakan sumber energi utama yang dapat digunakan tubuh untuk beraktivitas.'],
+['Biologi','🩸','Organ yang bertugas memompa darah ke seluruh tubuh adalah ...',['Paru-paru','Ginjal','Jantung','Hati'],2,'Jantung berkontraksi untuk mengalirkan darah melalui pembuluh darah.'],
+['Fisika','🌡️','Alat untuk mengukur suhu suatu benda adalah ...',['Barometer','Termometer','Amperemeter','Dinamometer'],1,'Termometer digunakan untuk mengukur suhu.'],
+['Biologi','🌱','Proses pembuatan makanan oleh tumbuhan dengan bantuan cahaya disebut ...',['Respirasi','Fotosintesis','Ekskresi','Fermentasi'],1,'Fotosintesis menggunakan cahaya, air, dan karbon dioksida untuk menghasilkan glukosa dan oksigen.'],
+['Fisika','🔊','Bunyi dihasilkan oleh benda yang ...',['Diam','Bergetar','Mencair','Membeku'],1,'Bunyi berasal dari getaran yang merambat melalui medium.'],
+['Biologi','🧠','Bagian tubuh yang mengatur dan mengoordinasikan aktivitas tubuh adalah ...',['Otak','Lambung','Tulang paha','Kulit'],0,'Otak merupakan pusat pengendali sistem saraf.']
+],
+Menengah:[
+['Fisika','🚲','Rani bersepeda sejauh 120 meter selama 20 sekon. Berapakah kelajuan rata-ratanya?',['4 m/s','5 m/s','6 m/s','8 m/s'],2,'Kelajuan = jarak ÷ waktu = 120 ÷ 20 = 6 m/s.'],
+['Biologi','🌱','Tanaman yang diletakkan di tempat gelap dalam waktu lama akan mengalami gangguan terutama pada proses ...',['Fotosintesis','Penyerapan mineral','Penyerapan air','Perkecambahan biji'],0,'Fotosintesis membutuhkan energi cahaya. Jika cahaya tidak tersedia, proses fotosintesis terganggu.'],
+['Fisika','⚖️','Sebuah benda bermassa 5 kg diberi gaya sebesar 20 N. Berapakah percepatannya?',['2 m/s²','4 m/s²','10 m/s²','25 m/s²'],1,'Hukum II Newton: a = F/m = 20/5 = 4 m/s².'],
+['Biologi','❤️','Saat berolahraga, denyut jantung meningkat karena ...',['Otot membutuhkan lebih banyak oksigen','Tubuh berhenti bernapas','Tulang membutuhkan udara','Darah tidak lagi mengalir'],0,'Otot yang bekerja membutuhkan lebih banyak oksigen dan nutrisi sehingga jantung memompa darah lebih cepat.'],
+['Fisika','🔊','Mengapa suara tidak dapat merambat di ruang hampa?',['Tidak ada cahaya','Tidak ada medium perambatan','Suhu terlalu tinggi','Tidak ada gravitasi'],1,'Bunyi adalah gelombang mekanik yang memerlukan medium seperti udara, air, atau benda padat.'],
+['Biologi','🧪','Enzim amilase berperan dalam pencernaan zat makanan berupa ...',['Protein','Lemak','Amilum','Vitamin'],2,'Amilase membantu memecah amilum menjadi molekul gula yang lebih sederhana.'],
+['Fisika','🛝','Sebuah benda bergerak dengan kecepatan 4 m/s selama 5 sekon. Jarak yang ditempuh adalah ...',['9 m','15 m','20 m','25 m'],2,'Jarak = kecepatan × waktu = 4 × 5 = 20 meter.'],
+['Biologi','🥗','Seseorang jarang mengonsumsi sayur dan buah. Zat gizi yang mungkin kurang terpenuhi adalah ...',['Vitamin dan serat','Protein saja','Lemak saja','Karbohidrat saja'],0,'Sayur dan buah merupakan sumber berbagai vitamin, mineral, dan serat.'],
+['Fisika','🔌','Dua hambatan 3 Ω dan 5 Ω disusun seri. Hambatan totalnya adalah ...',['2 Ω','8 Ω','15 Ω','1,875 Ω'],1,'Pada rangkaian seri, hambatan total adalah jumlah hambatan: 3 + 5 = 8 Ω.'],
+['Biologi','🫀','Pembuluh darah yang membawa darah kembali menuju jantung disebut ...',['Arteri','Vena','Kapiler','Aorta'],1,'Vena membawa darah menuju jantung, sedangkan arteri membawa darah keluar dari jantung.'],
+['Fisika','🌡️','Suhu air 25°C naik menjadi 40°C. Kenaikan suhunya adalah ...',['10°C','15°C','25°C','65°C'],1,'Perubahan suhu = suhu akhir − suhu awal = 40 − 25 = 15°C.'],
+['Biologi','🌳','Dalam rantai makanan rumput → belalang → katak → ular, konsumen tingkat pertama adalah ...',['Rumput','Belalang','Katak','Ular'],1,'Belalang memakan produsen (rumput), sehingga menjadi konsumen tingkat pertama.']
+],
+Sulit:[
+['Fisika','🛴','Sebuah sepeda motor mula-mula diam, lalu mengalami percepatan 2 m/s² selama 5 sekon. Kecepatan akhirnya adalah ...',['2 m/s','5 m/s','10 m/s','25 m/s'],2,'Gunakan v = v₀ + at. Karena mula-mula diam, v = 0 + (2 × 5) = 10 m/s.'],
+['Biologi','🧬','Energi pada produsen adalah 10.000 kJ. Jika hanya sekitar 10% energi diteruskan ke tingkat berikutnya, energi pada konsumen tingkat II adalah ...',['10 kJ','100 kJ','1.000 kJ','5.000 kJ'],1,'Produsen 10.000 kJ → konsumen I 1.000 kJ → konsumen II 100 kJ.'],
+['Fisika','🔌','Dua hambatan 4 Ω dan 6 Ω disusun paralel. Hambatan penggantinya adalah ...',['2,4 Ω','5 Ω','10 Ω','24 Ω'],0,'R paralel = (R1 × R2)/(R1 + R2) = (4 × 6)/(4 + 6) = 24/10 = 2,4 Ω.'],
+['Biologi','🫁','Ketika seseorang berlari, frekuensi pernapasannya meningkat. Hal ini terutama karena tubuh ...',['Mengurangi kebutuhan energi','Memerlukan lebih banyak oksigen dan membuang lebih banyak karbon dioksida','Menghentikan respirasi sel','Mengurangi aliran darah'],1,'Aktivitas otot meningkat sehingga kebutuhan oksigen dan produksi karbon dioksida juga meningkat.'],
+['Fisika','🌡️','Sebuah benda menerima kalor 600 J dan suhunya naik 3°C. Kapasitas kalor benda adalah ...',['100 J/°C','200 J/°C','300 J/°C','1.800 J/°C'],1,'Kapasitas kalor = Q/ΔT = 600/3 = 200 J/°C.'],
+['Biologi','🦠','Antibiotik tidak digunakan untuk mengatasi influenza karena influenza disebabkan oleh ...',['Bakteri','Jamur','Virus','Protozoa'],2,'Influenza disebabkan oleh virus. Antibiotik bekerja melawan bakteri, bukan virus.'],
+['Fisika','🏃','Dina berlari 100 meter dalam 20 sekon. Budi berlari 150 meter dalam 30 sekon. Kesimpulan yang tepat adalah ...',['Dina lebih cepat','Budi lebih cepat','Kelajuan keduanya sama','Tidak dapat dibandingkan'],2,'Kelajuan Dina = 100/20 = 5 m/s. Budi = 150/30 = 5 m/s. Keduanya sama.'],
+['Biologi','🌿','Jika jumlah ular dalam rantai makanan rumput → belalang → katak → ular menurun drastis, kemungkinan yang terjadi adalah ...',['Katak cenderung meningkat','Belalang langsung punah','Rumput langsung habis','Tidak ada perubahan'],0,'Predator katak berkurang, sehingga populasi katak dapat meningkat dan memengaruhi jumlah belalang.'],
+['Fisika','🧲','Sebuah gaya 30 N bekerja pada benda bermassa 10 kg. Jika gaya gesek diabaikan, percepatannya adalah ...',['2 m/s²','3 m/s²','10 m/s²','300 m/s²'],1,'Hukum II Newton: a = F/m = 30/10 = 3 m/s².'],
+['Biologi','🩸','Jika seseorang mengalami kekurangan sel darah merah, proses yang paling terganggu adalah ...',['Pengangkutan oksigen','Pencernaan lemak','Pembentukan urine','Penglihatan warna'],0,'Sel darah merah mengandung hemoglobin yang mengikat dan mengangkut oksigen.'],
+['Fisika','🔦','Sebuah benda berada 2 meter di depan cermin datar. Jarak bayangan terhadap cermin adalah ...',['1 meter','2 meter','4 meter','Tidak terbentuk bayangan'],1,'Pada cermin datar, jarak bayangan di belakang cermin sama dengan jarak benda di depan cermin.'],
+['Biologi','🧫','Mengapa penggunaan pupuk berlebihan di perairan dapat menyebabkan ikan mati?',['Air menjadi tidak memiliki gravitasi','Pertumbuhan alga berlebihan dapat menurunkan oksigen terlarut','Ikan berubah menjadi herbivor','Suhu air selalu menjadi nol'],1,'Kelebihan nutrien dapat memicu ledakan alga. Ketika alga mati dan terurai, oksigen terlarut dapat berkurang.']
+]};
+let current=[],index=0,score=0,answers=[],mode='Mudah',lastMode='Mudah',selected=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function start(level){
+mode=level;lastMode=level==='Quick'?'Mudah':level;
+current=level==='Quick'?shuffle([...bank.Mudah,...bank.Menengah,...bank.Sulit]).slice(0,5):shuffle(bank[level]);
+index=0;score=0;answers=[];show('quiz');render();
+}
+function render(){
+selected=false;let q=current[index];
+$('levelName').textContent=mode==='Quick'?'QUICK MODE · 5 SOAL':'LEVEL '+mode.toUpperCase();
+$('progressText').textContent=`Pertanyaan ${index+1} dari ${current.length}`;
+$('progressBar').style.width=(index/current.length*100)+'%';
+$('topic').textContent=(q[0]==='Biologi'?'🧬 BIOLOGI':'⚡ FISIKA');
+$('illustration').textContent=q[1];$('question').textContent=q[2];
+$('feedback').classList.remove('show');$('feedback').innerHTML='';
+$('hint').textContent='Pilih satu jawaban yang paling tepat.';
+$('next').disabled=true;$('next').textContent=index===current.length-1?'Lihat hasil':'Lanjut →';
+$('options').innerHTML='';
+q[3].forEach((v,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>choose(i);$('options').appendChild(b)});
+}
+function choose(n){
+if(selected)return;selected=true;
+let q=current[index],buttons=[...$('options').children],correct=n===q[4];
+buttons.forEach((b,i)=>{b.disabled=true;if(i===q[4])b.classList.add('correct');if(i===n&&!correct)b.classList.add('wrong')});
+if(correct)score++;
+answers.push({q,choice:n,correct});
+$('feedback').classList.add('show');
+$('feedback').innerHTML=correct?'<strong>✓ Jawaban benar!</strong><br>Hebat! '+q[5]:'<strong>Belum tepat.</strong><br>Jawaban yang benar: <b>'+q[3][q[4]]+'</b>.<br>'+q[5];
+$('hint').textContent=correct?'Kamu memahami konsep ini.':'Pelajari pembahasannya sebelum lanjut.';
+$('next').disabled=false;
+}
+function nextQuestion(){if(!selected)return;index++;if(index<current.length)render();else result()}
+function result(){
+show('result');let total=current.length,pct=Math.round(score/total*100);
+$('scoreNumber').textContent=pct;$('correctCount').textContent=score;$('wrongCount').textContent=total-score;$('percentage').textContent=pct+'%';
+$('trophy').textContent=pct>=85?'🏆':pct>=65?'🥇':'🌱';
+$('resultTitle').textContent=pct>=85?'Luar biasa!':pct>=65?'Kerja bagus!':'Terus berkembang!';
+$('resultMessage').textContent=pct>=85?'Pemahaman IPA kamu sangat baik. Pertahankan!':pct>=65?'Kamu sudah memahami banyak konsep. Pelajari beberapa jawaban yang masih keliru.':'Tidak apa-apa! Gunakan pembahasan untuk belajar, lalu coba lagi.';
+$('reviewList').innerHTML='';
+answers.forEach((a,i)=>{let d=document.createElement('div');d.className='review-item';d.innerHTML='<b>'+(i+1)+'. '+a.q[2]+'</b><span class="'+(a.correct?'good':'bad')+'">'+(a.correct?'✓ Benar':'✗ Belum tepat')+'</span><br><span>Jawaban benar: '+a.q[3][a.q[4]]+'</span><br><span style="color:#a8b9cd">'+a.q[5]+'</span>';$('reviewList').appendChild(d)});
+}
+function retry(){start(mode)}
+function goHome(){show('home')}
+function confirmExit(){if(confirm('Keluar dari kuis ini? Progres sesi ini akan diakhiri.'))goHome()}
+</script>
+</body>
+</html>
